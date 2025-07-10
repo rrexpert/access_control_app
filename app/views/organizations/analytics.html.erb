@@ -1,0 +1,26 @@
+<h1>Organization Analytics</h1>
+
+<div class="mb-4">
+  <h3>Stats</h3>
+  <ul>
+    <li><strong>Member count:</strong> <%= @member_count %></li>
+    <li><strong>Participation spaces:</strong> <%= @participation_spaces_count %></li>
+  </ul>
+</div>
+
+<div class="mb-4">
+  <h3>Recent Activities</h3>
+  <% if @recent_activities.any? %>
+    <ul>
+      <% @recent_activities.each do |activity| %>
+        <li>
+          <strong><%= activity.title %></strong> in <%= activity.participation_space.name %> (<%= activity.created_at.strftime('%Y-%m-%d') %>)
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>No recent activities.</p>
+  <% end %>
+</div>
+
+<%= link_to 'Back to Organization', organization_path(@organization), class: 'btn btn-secondary' %> 

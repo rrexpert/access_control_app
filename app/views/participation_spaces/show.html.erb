@@ -1,0 +1,30 @@
+<h2><%= @space.name %></h2>
+<p><strong>Allowed Age Range:</strong> <%= @space.min_age %> to <%= @space.max_age %></p>
+
+<h3>Activities</h3>
+<% if policy(Activity.new(participation_space: @space)).create? %>
+  <%= link_to 'New Activity', new_organization_participation_space_activity_path(@organization, @space), class: 'btn btn-primary mb-2' %>
+<% end %>
+
+<% if @activities.any? %>
+  <ul class="list-group">
+    <% @activities.each do |activity| %>
+      <li class="list-group-item">
+        <%= link_to activity.title, organization_participation_space_activity_path(@organization, @space, activity) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-muted">No activities available.</p>
+<% end %>
+
+# app/views/activities/show.html.erb
+<h2><%= @activity.title %></h2>
+<p><%= @activity.content %></p>
+
+<% if policy(@activity).update? %>
+  <%= link_to 'Edit', edit_organization_participation_space_activity_path(@organization, @space, @activity), class: 'btn btn-sm btn-secondary' %>
+<% end %>
+<% if policy(@activity).destroy? %>
+  <%= link_to 'Delete', organization_participation_space_activity_path(@organization, @space, @activity), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger' %>
+<% end %>

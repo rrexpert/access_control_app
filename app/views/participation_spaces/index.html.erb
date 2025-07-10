@@ -1,0 +1,28 @@
+<h1>Participation Spaces</h1>
+<% if policy(ParticipationSpace.new(organization: @organization)).create? %>
+  <%= link_to 'New Space', new_organization_participation_space_path(@organization), class: 'btn btn-primary mb-3' %>
+<% end %>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Age Range</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @spaces.each do |space| %>
+      <tr>
+        <td><%= link_to space.name, organization_participation_space_path(@organization, space) %></td>
+        <td><%= "#{space.min_age}–#{space.max_age}" %></td>
+        <td>
+          <% if policy(space).update? %>
+            <%= link_to 'Edit', edit_organization_participation_space_path(@organization, space), class: 'btn btn-sm btn-secondary' %>
+            <%= link_to 'Delete', organization_participation_space_path(@organization, space), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger' %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

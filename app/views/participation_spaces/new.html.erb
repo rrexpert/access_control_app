@@ -1,0 +1,19 @@
+<h2>New Participation Space</h2>
+<%= form_with model: [@organization, @space], local: true do |form| %>
+  <div class="mb-3">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: 'form-control' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :min_age %>
+    <%= form.number_field :min_age, class: 'form-control' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :max_age %>
+    <%= form.number_field :max_age, class: 'form-control' %>
+  </div>
+
+  <%= form.submit 'Create', class: 'btn btn-primary' %>
+<% end %>

@@ -1,0 +1,7 @@
+<h2><%= @activity.title %></h2>
+<p><%= @activity.content %></p>
+
+<% if policy(@organization).manage? %>
+  <%= link_to 'Edit', edit_organization_participation_space_activity_path(@organization, @space, @activity), class: 'btn btn-sm btn-secondary' %>
+  <%= link_to 'Delete', organization_participation_space_activity_path(@organization, @space, @activity), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger' %>
+<% end %>

@@ -1,0 +1,80 @@
+<div class="card mb-4">
+  <div class="card-body">
+    <h1 class="card-title"><%= @organization.name %></h1>
+    <p class="card-text"><strong>Member count:</strong> <span class="badge bg-secondary"><%= @member_count %></span></p>
+    <% if user_signed_in? %>
+      <p class="card-text"><strong>Your age:</strong> <%= current_user.age %> (<%= current_user.age_group.to_s.titleize %>)</p>
+    <% end %>
+    <% if policy(@organization).manage? %>
+      <span class="badge bg-success">Admin</span>
+      <%= link_to 'Analytics', analytics_organization_path(@organization), class: 'btn btn-outline-info btn-sm ms-2' %>
+    <% elsif policy(@organization).show? %>
+      <span class="badge bg-primary">Member</span>
+    <% else %>
+      <span class="badge bg-danger">No Access</span>
+    <% end %>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">
+    Recent Members
+  </div>
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_members.each do |membership| %>
+          <tr>
+            <td><%= membership.user.email %></td>
+            <td>
+            <% if policy(@organization).manage? %>
+              <%= form_with url: update_role_organization_membership_path(@organization, membership), method: :patch, local: true do |f| %>
+                <%= f.select :role_id, Role.all.map { |r| [r.name, r.id] }, { selected: membership.role_id }, class: "form-select form-select-sm" %>
+                <%= f.submit "Update", class: "btn btn-sm btn-outline-secondary mt-1" %>
+              <% end %>
+            <% else %>
+              <span class="badge bg-info text-dark"><%= membership.role.name %></span>
+            <% end %>
+          </td>
+            <td><%= membership.created_at.strftime('%Y-%m-%d') %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<% if policy(@organization).manage? %>
+  <div class="card mb-4">
+    <div class="card-header">Admin Tools</div>
+    <div class="card-body">
+      <%= link_to 'Create New Participation Space', new_organization_participation_space_path(@organization), class: 'btn btn-primary me-2' %>
+
+      <% if @organization.participation_spaces.any? %>
+        <%= form_with url: '#', local: true do |f| %>
+          <div class="row align-items-end">
+            <div class="col-md-6">
+              <%= label_tag :space_id, 'Add Activity to Space' %>
+              <%= select_tag :space_id,
+                    options_from_collection_for_select(@organization.participation_spaces, :id, :name),
+                    prompt: 'Select a space',
+                    class: 'form-select' %>
+            </div>
+            <div class="col-md-6">
+              <%= button_tag 'Go', type: 'button', class: 'btn btn-outline-primary', onclick: "location.href='/organizations/#{@organization.id}/participation_spaces/' + document.getElementById('space_id').value + '/activities/new'" %>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <p class="mt-2 text-muted">Create a participation space first to add activities.</p>
+      <% end %>
+    </div>
+  </div>
+<% end %>
